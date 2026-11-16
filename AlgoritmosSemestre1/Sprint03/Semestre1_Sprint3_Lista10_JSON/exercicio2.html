@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Nome do funcionario: <input type="text" id="ipt_nome"><br>
+    Cargo: <input type="text" id="ipt_cargo"><br>
+    salário: <input type="number" id="ipt_sal"><br>
+
+    <br><br>
+    <button onclick="cadastro()">CADASTRAR FUNCIONARIO</button>
+    <div id="div_exibir"></div>
+</body>
+
+<script>
+    function cadastro(){
+        let nome = ipt_nome.value;
+        let cargo = ipt_cargo.value;
+        let salario = Number(ipt_sal.value);
+
+
+        var funcionario = {
+            nome,
+            cargo,
+            salario
+        }
+
+        let bonus = salario / 10
+
+        funcionario.bonus
+
+        div_exibir.innerHTML = `
+        Funcionário: ${nome.toUpperCase()}<br>
+Cargo: ${cargo}<br>
+Salário: R$${salario}<br>
+Bônus: R$${bonus}<br>
+
+`
+    }
+</script>
+</html>

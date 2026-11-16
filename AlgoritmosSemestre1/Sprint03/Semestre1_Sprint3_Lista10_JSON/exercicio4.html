@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    Nome do filme: <input type="text" id="ipt_filme">
+    <br>genero: <input type="text" id="ipt_gen">
+    <br>nota: <input type="number" id="ipt_nt">
+
+    <button onclick="cadastro()">Cadastrar Produto</button>
+
+    <div id="div_exibir"></div>
+</body>
+
+<script>
+
+    function cadastro() {
+        let nome= ipt_filme.value
+        let genero= ipt_gen.value
+        let nota= Number(ipt_nt.value)
+        filme = {
+            nome: ipt_filme.value,
+            genero: ipt_gen.value,
+            nota: Number(ipt_nt.value)
+        }
+
+        let classificacao = ``
+        filme.classificacao
+
+        if (nota >= 8) {
+            classificacao = `Filme Excelente`
+        } else {
+            classificacao = `Filme Regular`
+        }
+
+        div_exibir = `
+        Filme: ${nome}
+        Gênero: ${genero}
+        Nota: ${nota}
+        Classificação: ${classificacao}
+        `
+    }
+</script>
+
+</html>
