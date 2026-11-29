@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="sortear()">SORTEAR</button>
+    <div id="div_exibir"></div>
+</body>
+
+<script>
+function sortear(){
+let numero = Number((Math.random()*3).toFixed(0)) + 1 
+
+if(numero === 1){
+    div_exibir.innerHTML = `<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png/250px-Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" width="150px" height="150px" alt=""></img>`
+}if(numero === 2){
+    div_exibir.innerHTML = `<img src="https://i.pinimg.com/736x/79/2b/30/792b30011969fbbf36a3720c8fdf2bb6.jpg"  width="150px" height="150px"  alt=""></img>`
+}if(numero === 3){
+    div_exibir.innerHTML = `<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLDlLkPoNbZjgP2weRIXOB_pWRGcwiUhmT2qBuvj0DYg&s=10"  width="150px" height="150px" alt=""></img>`
+}if(numero === 4){
+    div_exibir.innerHTML = `<img src="https://www.zapfigurinhas.com/img/webp/FVnpSn.webp"  width="150px" height="150px"  alt=""></img>`
+}
+}
+</script>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    Nome do astronauta<input type="text" id="ipt_nome"><br>
+    Planeta <input type="text" id="ipt_planeta"><br>
+    Tempo relativo<input type="number" id="ipt_tempo"><br>
+    Quantidade de dias <input type="number" id="ipt_dias"><br>
+    Quantidade de horas <input type="number" id="ipt_hrs"><br>
+    Quantidade de minutos <input type="number" id="ipt_minutos"><br>
+
+    <button onclick="registro()">Registrar viagem</button> 
+    <button onclick="relatorio()">Relatório de viagens</button>
+    <div id="div_exibir"></div>
+</body>
+<script>
+    let astronauta = [];
+    let Planeta = [];
+    let relativo = [];
+
+    let Tempo = []
+
+    function registro() {
+        let nome = ipt_nome.value;
+        let planeta = ipt_planeta.value;
+        let tempo = ipt_tempo.value;
+
+        let dias = Number(ipt_dias.value);
+        let horas = Number(ipt_hrs.value);
+        let minutos = Number(ipt_minutos.value);
+
+        if (nome == "" || planeta == "" || tempo % 1 != 0 || tempo <= 0 || (dias <= 0 && horas <= 0 && minutos <= 0)) {
+            alert("Preencha os campos corretamente e informe um tempo de viagem válido!")
+        } else {
+            astronauta.push(nome);
+            Planeta.push(planeta);
+            relativo.push(tempo);
+            
+            let Choras = horas * 60;
+            let Cdias = dias * 1440;
+
+
+            let demora = (Cdias + Choras + minutos) * tempo;
+            Tempo.push(demora)
+            
+        }
+
+    }
+
+    function relatorio(){
+        let texto = ``
+
+
+
+        for(let i = 0; i < astronauta.length; i++){
+
+            texto += `Viagem: ${i + 1}
+            Astronauta ${astronauta[i]} ficou fora por pelo menos ${(Tempo[i]/525960).toFixed(0)} anos no tempo da Terra<br>`
+
+            if((Tempo[i]/525960).toFixed(0) <= 13){
+                texto += `   A criança que nasceu quando ele saiu provavelmente está assim hoje:<br>
+                <img src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSJoa2Nk-R4aTDZ2EwN0tdnB5SVy_VpVkpLrOQ-lHljw&s=10" widht = "150px" height = "150px"><br>`
+            }else if((Tempo[i]/525960).toFixed(0) <= 30){
+                texto += `   A criança que nasceu quando ele saiu provavelmente está assim hoje:<br>
+                <img src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL-tOCyrY3tNGbOFY3r6unMSBqkrptVb-sRucgeGU3Nw&s=10" widht = "150px" height = "150px"><br>`
+            }else if((Tempo[i]/525960).toFixed(0) <= 65){
+                texto += `   A criança que nasceu quando ele saiu provavelmente está assim hoje:<br>
+                <img src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRW7oEOvSZ4v1s5joISWyT8oIDTxUsNDFn_CP_bA_Kkw&s=10" widht = "150px" height = "150px"><br>`
+            }else if((Tempo[i]/525960).toFixed(0) <= 100){
+                texto += `   A criança que nasceu quando ele saiu provavelmente está assim hoje:<br>
+                <img src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmteu5jhRJ1m8pDbqpRqRYq5M-vPBLXP0lU2UM0G_hPw&s=10" widht = "150px" height = "150px"><br>`
+            }else{
+                texto += `   A criança que nasceu quando ele saiu provavelmente está assim hoje:<br>
+                <img src= "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP2-G_y8QYUYSzP4L3Xjh4C_zS7sTjm6SFspe83KO96w&s=10" widht = "150px" height = "150px"><br>`
+            }
+        }
+        div_exibir.innerHTML = `${texto}`
+    }
+</script>
+
+</html>
