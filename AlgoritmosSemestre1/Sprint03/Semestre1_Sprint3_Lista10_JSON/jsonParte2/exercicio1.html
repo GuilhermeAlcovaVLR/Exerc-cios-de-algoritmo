@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="ipt_musica" placeholder="Informe suas músicas">   
+    <button onclick="cadastro()">CADASTRAR</button><br>
+
+    <button onclick="exibir()">EXIBIR</button>
+    <input type="number" id="ipt_de" placeholder="De">  <input type="number" id="ipt_ate" placeholder="até">
+
+    <div id="div_exibir"></div>
+</body>
+
+<script>
+       var musica={
+        musicas: []            
+        }
+
+    function cadastro(){
+        let nome = ipt_musica.value
+        if(nome === ""){
+            alert("Insira uma música")
+        }else{
+            musica.musicas.push(nome)
+            div_exibir.innerHTML = `${nome} cadastrado com sucessor`
+        }
+    }
+
+    function exibir(){
+        let de = Number(ipt_de.value);
+        let ate = Number(ipt_ate.value);
+
+        let lista = ``
+
+        if(de <= 0 || ate > musica.lenght){
+            alert("O início tem que ser maior que 0 e o limite não pode ser maior que a lista")
+        }else{
+            for(i = (de - 1); i < ate; i++){
+                lista += `${musica.musicas[i]}<br>`
+            }
+            div_exibir.innerHTML = `${lista}`
+        }
+    }
+</script>
+</html>

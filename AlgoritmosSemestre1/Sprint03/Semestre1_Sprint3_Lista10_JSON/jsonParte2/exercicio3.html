@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="ipt_jogo" placeholder="Jogo"> <button onclick="cadastro()">CADASTRAR</button><br>
+
+    <button onclick="listar()">Listar Jogos</button><br>
+
+    <input type="number" id="ipt_inicio" placeholder="De"> <input type="number" id="ipt_fim" placeholder="até">
+    <button onclick="filtrar()">FILTRAR</button>
+
+    <div id="div_exibir"></div>
+</body>
+
+<script>
+    var jogos = []
+
+    function cadastro() {
+        nome = ipt_jogo.value;
+        jogos.push(nome);
+
+        div_exibir.innerHTML = `Você já cadastrou ${jogos.length} jogos`
+    }
+
+    function listar() {
+        let texto = ``
+        for (let i = jogos.length - 1; i >= 0; i--) {
+            texto += `${jogos[i]}<br>`
+        }
+        div_exibir.innerHTML = `${texto}`
+    }
+
+    function filtrar() {
+        let texto = ``
+
+        let de = Number(ipt_inicio.value);
+        let ate = Number(ipt_fim.value);
+
+        for (let i = ate - 1; i >= de - 1; i--) {
+            texto += `${jogos[i]}<br>`
+        }
+        div_exibir.innerHTML = `${texto}`
+    }
+
+</script>
+
+</html>

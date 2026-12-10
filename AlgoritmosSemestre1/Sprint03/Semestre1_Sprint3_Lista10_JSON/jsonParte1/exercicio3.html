@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    Produto: <input type="text" id="ipt_prod">
+    <br>Quantidade: <input type="number" id="ipt_qtd">
+    <br>Preço: <input type="number" id="ipt_preco">
+
+    <button onclick="cadastro()">Cadastrar Produto</button>
+
+    <div id="div_exibir"></div>
+</body>
+
+<script>
+    function cadastro() {
+        let nome = ipt_prod.value;
+        let qtd = Number(ipt_qtd.value);
+        let preco = Number(ipt_preco.value);
+
+        var produto = {
+            nome,
+            qtd,
+            preco
+        }
+
+        qtd += 10
+
+        let valorTotal = preco * qtd
+
+        produto.valorTotal
+
+        div_exibir.innerHTML = `
+        Produto: ${nome}<br>
+Quantidade Atualizada: ${qtd}<br>
+Preço Unitário: R$${preco}<br>
+Valor Total: R$${valorTotal}<br>
+        `
+    }
+</script>
+
+</html>

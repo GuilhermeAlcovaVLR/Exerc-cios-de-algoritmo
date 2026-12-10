@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="ipt_nome" placeholder="Nome do produto"><br>
+    <input type="number" id="ipt_preco" placeholder="Preço do produto"><br>
+
+    <button onclick="cadastro()">CADASTRAR</button> <button onclick="listar()">LISTAR ESTOQUE</button><br>
+
+
+    <select id="slt_preco">
+        <option value="a">Preços acima de</option>
+        <option value="b">Preços abaixo de</option>
+    </select>
+    <input type="number" id="ipt_valor" placeholder="Valor">
+    <button onclick="filtrar()">Filtrar Produtos</button>
+    <div id="div_exibir"></div>
+
+</body>
+
+<script>
+    var produtos={
+        nome: [],
+        preco: []
+    }
+
+    function cadastro(){
+        let prod = ipt_nome.value;
+        let valor = Number(ipt_preco.value);
+
+        if(valor <= 0 || prod.length < 3){
+            alert(`Preço negativo e produto com menos de 3 letras`)
+        }else{
+            produtos.nome.push(prod);
+            produtos.preco.push(valor);
+            div_exibir.innerHTML = `${prod} com o valor de R$${valor} adicionado com sucesso`
+        }
+
+    }
+
+    function listar(){
+        let qtd = produtos.nome.length
+        let texto = ``
+        let total = Number(0)
+        for(let i = 0; i < qtd; i++){
+            texto += `${i + 1} ${produtos.nome[i]} - R$${produtos.preco[i]}<br>`;
+
+            total += produtos.preco[i]
+        }
+
+        div_exibir.innerHTML =`Você tem ${qtd} produtos cadastrados em estoque:<br><br><br>
+        ${texto}<br><br>
+        Seu estoque vale R$${total}`
+    }
+
+    function filtrar(){
+        let valor = ipt_valor.value;
+        let opt = slt_preco.value;
+        let texto = ``
+
+        if(valor <= 0){
+            alert("Insira valores válidos")
+        }else{
+            if(slt_preco.value =="a"){
+                for(let i =0; i < produtos.nome.length; i++){
+                    if(produtos.preco[i] > valor){
+                    texto += `${i + 1} ${produtos.nome[i]} - R$${produtos.preco[i]}<br>`;
+                    }
+                }
+            }else{
+                for(let i =0; i < produtos.nome.length; i++){
+                    if(produtos.preco[i] < valor){
+                    texto += `${i + 1} ${produtos.nome[i]} - R$${produtos.preco[i]}<br>`;
+                    }
+                }
+            }
+
+        div_exibir.innerHTML = `${texto}`
+        }
+    }
+</script>
+</html>
