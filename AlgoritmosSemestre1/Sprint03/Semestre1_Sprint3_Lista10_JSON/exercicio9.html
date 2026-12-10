@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+
+<body>
+    <input type="text" id="ipt_destino" placeholder="Destino"><br>
+    <input type="number" id="ipt_preco" placeholder="Preço"><br>
+    <input type="number" id="ipt_dias" placeholder="Quantidade de dias"><br>
+
+    <button onclick="cadastro()">CADASTRAR VIAGENS</button>
+    <div id="div_exibir"></div>
+
+</body>
+<script>
+    function cadastro(){
+        var viagen={
+            destino: ipt_destino.value,
+            preco: Number(ipt_preco.value),
+            dias: Number(ipt_dias.value)
+        }
+
+        if(viagen.preco > 5000){
+            viagen.tipo = "Internacional premium"
+        }else{
+            viagen.tipo = "Viagem nacional"
+        }
+        div_exibir.innerHTML = `Destino: ${viagen.destino} <br>Preço: R$${viagen.preco}<br>
+        Dias: ${viagen.dias}<br> Tipo: ${viagen.tipo}`
+
+
+    }
+</script>
+</html>

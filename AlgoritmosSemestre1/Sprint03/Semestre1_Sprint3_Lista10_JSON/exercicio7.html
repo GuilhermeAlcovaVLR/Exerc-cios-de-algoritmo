@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+
+<body>
+    <input type="text" id="ipt_jogo" placeholder="Nome do jogo"><br>
+    <input type="text" id="ipt_empresa" placeholder="Nome da empresa"><br>
+    <input type="text" id="ipt_plat" placeholder="Plataforma"><br>
+
+    <button onclick="cadastro()">CADASTRAR JOGO</button>
+    <div id="div_exibir"></div>
+
+</body>
+<script>
+    function cadastro(){
+        var jogo ={
+            nome : ipt_jogo.value,
+            empresa: ipt_empresa.value,
+            plataforma : ipt_plat.value
+        }
+
+        jogo.nome = jogo.nome.toUpperCase()
+        jogo.empresa = jogo.empresa.toLowerCase()
+
+        div_exibir.innerHTML = `Jogo: ${jogo.nome}<br>
+        Empresa: ${jogo.empresa}<br> Plataforma: ${jogo.plataforma}`
+
+
+    }
+</script>
+</html>

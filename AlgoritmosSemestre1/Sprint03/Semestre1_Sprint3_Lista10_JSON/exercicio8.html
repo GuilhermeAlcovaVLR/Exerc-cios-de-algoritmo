@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+
+<body>
+    <input type="text" id="ipt_compra" placeholder="Nome do comprador"><br>
+    <input type="text" id="ipt_mail" placeholder="e-mail do comprador"><br>
+    <input type="text" id="ipt_produto" placeholder="Produto"><br>
+    <input type="number" id="ipt_preco" placeholder="Preço"><br>
+
+    <button onclick="compra()">FINALISAR COMPRA</button>
+    <div id="div_exibir"></div>
+
+</body>
+<script>
+    function compra(){
+        var comprador ={
+            nome: ipt_compra.value,
+            email: ipt_mail.value
+        }
+
+        var produto ={
+            nome : ipt_produto.value,
+            preco: Number(ipt_preco.value)
+        }
+
+        console.log(produto, comprador)
+
+        div_exibir.innerHTML = `Comprador: ${comprador.nome} | ${comprador.email}<br><br>
+        Produto: ${produto.nome}<br> Plataforma: ${produto.preco}`
+
+
+    }
+</script>
+</html>

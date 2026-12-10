@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="ipt_nome" placeholder="Digite seu nome"><br>
+    <input type="number" id="ipt_nota" placeholder="Digite sua nota"><br>
+    <input type="number" id="ipt_freq" placeholder="Digite sua frequência"><br>
+
+    <button onclick="analise()">ANALISAR ALUNO</button>
+    <div id="div_exibir"></div>
+
+</body>
+
+<script>
+    function analise(){
+    
+    var nome = ipt_nome.value;
+    var nota = Number(ipt_nota.value);
+    var frequencia = Number(ipt_freq.value);
+    
+        var aluno ={
+            nome,
+            nota,
+            frequencia
+        }
+
+
+    if(nota >= 6 && frequencia >= 75){
+        aluno.situacao = "Aprovado"
+    }else{
+        aluno.situacao = "Reprovado"
+    }
+
+
+
+    div_exibir.innerHTML = `Nome: ${aluno.nome}<br>Nota: ${aluno.nota}
+    <br>Frequencia: ${aluno.frequencia}<br>Situação: ${aluno.situacao}`
+    }
+</script>
+</html>

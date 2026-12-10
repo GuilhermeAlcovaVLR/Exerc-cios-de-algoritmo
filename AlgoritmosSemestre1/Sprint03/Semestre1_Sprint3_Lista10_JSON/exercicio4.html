@@ -12,9 +12,10 @@
     <br>genero: <input type="text" id="ipt_gen">
     <br>nota: <input type="number" id="ipt_nt">
 
-    <button onclick="cadastro()">Cadastrar Produto</button>
-
     <div id="div_exibir"></div>
+
+    <button onclick="cadastro()">Cadastrar Fime</button>
+
 </body>
 
 <script>
@@ -30,7 +31,7 @@
         }
 
         let classificacao = ``
-        filme.classificacao
+        filme.classificacao = classificacao
 
         if (nota >= 8) {
             classificacao = `Filme Excelente`
@@ -38,11 +39,11 @@
             classificacao = `Filme Regular`
         }
 
-        div_exibir = `
-        Filme: ${nome}
-        Gênero: ${genero}
-        Nota: ${nota}
-        Classificação: ${classificacao}
+        div_exibir.innerHTML = `
+        Filme: ${filme.nome}<br>
+        Gênero: ${filme.genero}<br>
+        Nota: ${filme.nota}<br>
+        Classificação: ${classificacao}<br>
         `
     }
 </script>

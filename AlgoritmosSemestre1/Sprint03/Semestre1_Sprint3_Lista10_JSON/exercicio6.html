@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 6</title>
+</head>
+
+<body>
+    <input type="text" id="ipt_marca" placeholder="Marca do carro"><br>
+    <input type="text" id="ipt_modelo" placeholder="Modelo do carro"><br>
+    <input type="text" id="ipt_ano" placeholder="Ano do carro"><br>
+
+    <button onclick="cadastro()">CADASTRAR CARRO</button>
+    <div id="div_exibir"></div>
+
+</body>
+<script>
+    function cadastro(){
+        var carro ={
+            marca : ipt_marca.value,
+            modelo: ipt_modelo.value,
+            ano : Number(ipt_ano.value)
+        }
+
+        let hoje = Number(2026)
+
+        carro.idade = hoje - carro.ano 
+
+        delete carro.ano
+
+        div_exibir.innerHTML = `Marca: ${carro.marca}<br>
+        Modelo: ${carro.modelo}<br> Idade do carro: ${carro.idade}`
+
+
+    }
+</script>
+</html>
