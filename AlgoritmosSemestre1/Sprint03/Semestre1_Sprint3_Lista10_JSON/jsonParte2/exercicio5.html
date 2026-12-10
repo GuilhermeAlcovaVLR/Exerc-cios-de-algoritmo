@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="ipt_nome" placeholder="Nome">
+    <input type="number" id="ipt_idd" placeholder="Idade">
+    <input type="text" id="ipt_cargo" placeholder="Cargo"><br>
+
+    <button onclick="cadastro()">CADASTRAR USUÁRIO</button>
+
+    <div id="div_exibir"></div>
+
+</body>
+
+<script>
+    var usuario = {
+        nome: [],
+        idade: [],
+        cargo: []
+    }
+
+    function cadastro() {
+        let cara = ipt_nome.value;
+        let velho = ipt_idd.value;
+        let funcao = ipt_cargo.value;
+
+        if (cara == "" || velho == "" || funcao == "") {
+            alert("Preencha todos os campos")
+        } else {
+            usuario.nome.push(cara);
+            usuario.idade.push(velho);
+            usuario.cargo.push(funcao);
+
+            if (!usuario.acesso) {
+                usuario.acesso = []
+            }
+
+            if (funcao == "Administrador") {
+                usuario.acesso.push("Total")
+            } else {
+                usuario.acesso.push("Limitado")
+            }
+
+            alert("Usuário cadastrado com sucesso")
+
+            let texto = ``
+            for (let i = 0; i < usuario.nome.length; i++) {
+                texto += `   Usuário: ${usuario.nome[i]}<br>
+                    Cargo: ${usuario.cargo[i]}<br>
+                    Nível de acesso: ${usuario.acesso[i]}<br><br><br>`
+            }
+
+            div_exibir.innerHTML = `${texto}`
+
+        }
+    }
+</script>
+
+</html>

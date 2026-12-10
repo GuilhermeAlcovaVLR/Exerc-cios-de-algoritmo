@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="ipt_alimento" placeholder="Alimento">
+    <input type="number" id="ipt_qtd" placeholder="Quantidade"><br>
+    <button onclick="cadastro()">CADASTRAR</button><br>
+    <button onclick="listar()">ATUALIZAR LISTA</button><br>
+
+    <select id="slt_qtd">
+        <option>Maior que</option>
+        <option>Menor que</option>
+    </select>
+    <input type="number" id="ipt_filtro" placeholder="Quantidade">
+    <button onclick="filtrar()">FILTRAR</button><br>
+    <br>
+
+    <div id="div_exibir"></div>
+</body>
+
+<script>
+    var alimentos = {
+        nome: [],
+        quantidade: []
+    }
+
+    function cadastro() {
+        let comida = ipt_alimento.value;
+        let qtd = Number(ipt_qtd.value);
+
+        if (comida.length < 3 || qtd <= 0) {
+            alert("Preencha os campos corretamente")
+        } else {
+            alimentos.nome.push(comida)
+            alimentos.quantidade.push(qtd)
+            div_exibir.innerHTML = `${comida} cadastrada com sucesso`
+        }
+    }
+
+    function listar() {
+        let texto = ``
+
+        for (let i = 0; i < alimentos.nome.length; i++) {
+            texto += `${alimentos.nome[i]} - ${alimentos.quantidade[i]} unidade<br>`
+        }
+
+        div_exibir.innerHTML = `Você tem ${alimentos.nome.length} alimentos cadastrados:<br><br>
+        ${texto}`
+    }
+
+    function filtrar() {
+        let escolha = slt_qtd.value
+        let filtro = ipt_filtro.value
+        let texto = ``
+
+        if (escolha === "Maior que") {
+            for (let i = 0; i < alimentos.nome.length; i++) {
+                if (alimentos.quantidade[i] > filtro) {
+                    texto += `${alimentos.nome[i]} - ${alimentos.quantidade[i]} unidade<br>`
+                }
+            }
+        }else{
+            for (let i = 0; i < alimentos.nome.length; i++) {
+                if (alimentos.quantidade[i] < filtro) {
+                    texto += `${alimentos.nome[i]} - ${alimentos.quantidade[i]} unidade<br>`
+                }
+            }
+
+        }
+
+        div_exibir.innerHTML = `${texto}`
+    }
+
+
+</script>
+
+</html>
